@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Premium dark shell: near #0B0B0B base, elevated grays for text (no muddy mid-tones on large areas).
+*/
+@layer base {
+  :root {
+    /* #0B0B0B */
+    --background: 0 0% 4.31%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 72% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10.5%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 66%;
+    --accent: 0 0% 11%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 54%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 13%;
+    --input: 0 0% 13%;
+    --ring: 262 72% 58%;
+    --radius: 0.625rem;
+    --accent-blue: 213 88% 58%;
+    --accent-purple: 268 76% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    body {
+      @apply min-h-screen bg-[#0B0B0B] text-foreground antialiased;
+      font-family: 'Inter', sans-serif;h1 {
+        font-family: 'Playfair Display', serif;
+      }
+    }
+  }
+}
+
+@layer utilities {
+  /* Section titles & stats: high contrast, slight depth — not “faded” mid-gray */
+  .text-gradient {
+    @apply bg-gradient-to-br from-[hsl(0_0%_100%)] via-[hsl(0_0%_96%)] to-[hsl(0_0%_78%)] bg-clip-text text-transparent;
+  }
+
+  .hero-headline {
+    @apply font-display font-light tracking-[-0.03em] text-[hsl(0_0%_99%)];
+    text-shadow:
+      0 1px 1px hsl(0 0% 0% / 0.45),
+      0 0 72px hsl(265 42% 48% / 0.1),
+      0 0 1px hsl(0 0% 100% / 0.18);
+  }
+
+  .hero-headline em {
+    @apply italic text-[hsl(275_42%_88%)];
+    text-shadow:
+      0 0 40px hsl(275 38% 52% / 0.18),
+      0 0 1px hsl(0 0% 100% / 0.12);
+  }
+
+  .surface {
+    @apply border border-white/[0.06] bg-card shadow-[0_0_0_1px_hsl(0_0%_100%/0.03)] backdrop-blur-md;
+  }
+
+  .surface-demo {
+    @apply border border-white/[0.09] bg-[hsl(0_0%_5%)] shadow-[0_24px_100px_-28px_hsl(0_0%_0%/0.85),0_0_0_1px_hsl(0_0%_100%/0.06),inset_0_1px_0_0_hsl(0_0%_100%/0.04)] backdrop-blur-xl;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs;
+  }
+
+  .eyebrow-strong {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-muted-foreground sm:text-xs;
+  }
+}
